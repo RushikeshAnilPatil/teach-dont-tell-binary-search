@@ -13,6 +13,7 @@ const followUpForm = document.getElementById('followUpForm');
 const followUpInput = document.getElementById('followUpInput');
 const followUpBtn = document.getElementById('followUpBtn');
 const hintCounterEl = document.getElementById('hintCounter');
+const attemptCounterEl = document.getElementById('attemptCounter');
 const copyLastHintBtn = document.getElementById('copyLastHintBtn');
 const sampleBtns = document.querySelectorAll('.chip-btn[data-sample]');
 const followupChips = document.querySelectorAll('.followup-chip');
@@ -31,6 +32,9 @@ let currentImageMimeType = null;
 let conversationHistory = [];
 let isLoading = false;
 let hintsGiven = 0;
+let attemptsUsed = 0;
+const MAX_HINTS = 2;
+const MAX_ATTEMPTS = 3;
 let lastHintText = '';
 
 function setImage(file) {
@@ -111,20 +115,27 @@ function appendMessage(role, text) {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+function isLimitReached() {
+  return attemptsUsed >= MAX_ATTEMPTS || hintsGiven >= MAX_HINTS;
+}
+
 function setLoading(loading) {
   isLoading = loading;
-  getHintBtn.disabled = loading;
-  getHintBtn.textContent = loading ? 'PROCESSING...' : 'Execute Hint';
+  const locked = isLimitReached();
+  getHintBtn.disabled = loading || locked;
+  getHintBtn.textContent = loading ? 'PROCESSING...' : locked ? 'LIMIT REACHED' : 'Execute Hint';
   const hasHistory = conversationHistory.length > 0;
-  followUpInput.disabled = loading || !hasHistory;
-  followUpBtn.disabled = loading || !hasHistory;
+  followUpInput.disabled = loading || !hasHistory || locked;
+  followUpBtn.disabled = loading || !hasHistory || locked;
   followupChips.forEach((btn) => {
-    btn.disabled = loading || !hasHistory;
+    btn.disabled = loading || !hasHistory || locked;
   });
 }
 
 async function requestHint({ text, includeImage }) {
-  if (isLoading) return;
+  if (isLoading || isLimitReached()) return;
+  attemptsUsed += 1;
+  attemptCounterEl.textContent = `ATTEMPTS: ${attemptsUsed}/${MAX_ATTEMPTS}`;
   setLoading(true);
 
   const userDisplay = text || '[Uploaded DSA problem screenshot]';
@@ -153,9 +164,13 @@ async function requestHint({ text, includeImage }) {
     conversationHistory.push({ role: 'model', text: data.hint });
     hintsGiven += 1;
     lastHintText = data.hint;
-    hintCounterEl.textContent = `HINTS: ${hintsGiven}`;
+    hintCounterEl.textContent = `HINTS: ${hintsGiven}/${MAX_HINTS}`;
     copyLastHintBtn.disabled = false;
     appendMessage('tutor', data.hint);
+
+    if (isLimitReached()) {
+      appendMessage('error', `[SESSION_LIMIT_REACHED] Max ${MAX_HINTS} hints / ${MAX_ATTEMPTS} attempts used. Click "Reset Session" to start a new problem.`);
+    }
   } catch (err) {
     appendMessage('error', 'Network error: could not reach the server.');
   } finally {
@@ -212,8 +227,12 @@ newProblemBtn.addEventListener('click', () => {
   clearImage();
   conversationHistory = [];
   hintsGiven = 0;
+  attemptsUsed = 0;
   lastHintText = '';
-  hintCounterEl.textContent = 'HINTS: 0';
+  attemptCounterEl.textContent = `ATTEMPTS: 0/${MAX_ATTEMPTS}`;
+  hintCounterEl.textContent = `HINTS: 0/${MAX_HINTS}`;
+  getHintBtn.disabled = false;
+  getHintBtn.textContent = 'Execute Hint';
   copyLastHintBtn.disabled = true;
   chatMessages.innerHTML = `
     <div class="empty-state">
