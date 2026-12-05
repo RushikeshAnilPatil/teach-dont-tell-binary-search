@@ -20,6 +20,7 @@
         <span class="status-pill"><span class="pulse-dot"></span> ONLINE</span>
         <span id="attemptCounter" class="status-pill">ATTEMPTS: 0/3</span>
         <span id="hintCounter" class="status-pill">HINTS: 0/2</span>
+        <button id="historyBtn" class="btn btn-secondary" type="button">History (0)</button>
         <button id="newProblemBtn" class="btn btn-secondary" type="button">Reset Session</button>
       </div>
     </header>
@@ -40,22 +41,28 @@
           <div class="pinned-card">
             <div class="pinned-meta">
               <span class="panel-tag">PINNED_QUEST</span>
-              <span class="panel-tag">TARGET: 31</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span id="pinnedTargetTag" class="panel-tag">TARGET: 31</span>
+                <button id="sharePinnedBtn" class="chip-btn" type="button">Share Link</button>
+              </div>
             </div>
-            <h3>Trace Binary Search</h3>
-            <p class="muted">Sorted 0-indexed array (n = 9):</p>
-            <div class="array-row">
-              <div class="array-cell"><span>3</span><small>0</small></div>
-              <div class="array-cell"><span>8</span><small>1</small></div>
-              <div class="array-cell"><span>12</span><small>2</small></div>
-              <div class="array-cell"><span>17</span><small>3</small></div>
-              <div class="array-cell"><span>23</span><small>4</small></div>
-              <div class="array-cell"><span>31</span><small>5</small></div>
-              <div class="array-cell"><span>38</span><small>6</small></div>
-              <div class="array-cell"><span>42</span><small>7</small></div>
-              <div class="array-cell"><span>56</span><small>8</small></div>
+            <h3 id="pinnedTitle">Trace Binary Search</h3>
+            <div id="pinnedDefaultBody">
+              <p class="muted">Sorted 0-indexed array (n = 9):</p>
+              <div class="array-row">
+                <div class="array-cell"><span>3</span><small>0</small></div>
+                <div class="array-cell"><span>8</span><small>1</small></div>
+                <div class="array-cell"><span>12</span><small>2</small></div>
+                <div class="array-cell"><span>17</span><small>3</small></div>
+                <div class="array-cell"><span>23</span><small>4</small></div>
+                <div class="array-cell"><span>31</span><small>5</small></div>
+                <div class="array-cell"><span>38</span><small>6</small></div>
+                <div class="array-cell"><span>42</span><small>7</small></div>
+                <div class="array-cell"><span>56</span><small>8</small></div>
+              </div>
+              <p class="muted">Trace <code>low</code>, <code>high</code>, <code>mid</code>, and each comparison to find <code>31</code>.</p>
             </div>
-            <p class="muted">Trace <code>low</code>, <code>high</code>, <code>mid</code>, and each comparison to find <code>31</code>.</p>
+            <p id="pinnedCustomBody" class="muted hidden"></p>
           </div>
           <label class="field-label" for="pinnedAttempt">&gt; Your Trace / Attempt (Optional)</label>
           <textarea
@@ -144,6 +151,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

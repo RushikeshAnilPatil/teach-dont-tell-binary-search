@@ -1,5 +1,22 @@
 const { GoogleGenAI } = require('@google/genai');
 
+// Simple in-memory IP rate limiter (20 requests / minute)
+const rateLimitMap = new Map();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX = 20;
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip) || { count: 0, start: now };
+  if (now - entry.start > RATE_LIMIT_WINDOW_MS) {
+    rateLimitMap.set(ip, { count: 1, start: now });
+    return false;
+  }
+  entry.count += 1;
+  rateLimitMap.set(ip, entry);
+  return entry.count > RATE_LIMIT_MAX;
+}
+
 const SYSTEM_INSTRUCTION = `You are a patient, Socratic Data Structures & Algorithms (DSA) tutor.
 
 CRITICAL RULES:
@@ -17,6 +34,11 @@ CRITICAL RULES:
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
+  if (isRateLimited(clientIp)) {
+    return res.status(429).json({ error: 'Rate limit exceeded. Please wait a minute before trying again.' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;

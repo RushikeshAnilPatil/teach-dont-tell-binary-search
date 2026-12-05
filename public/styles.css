@@ -496,6 +496,29 @@ input[type="text"]:focus {
   color: var(--muted);
 }
 
+.message pre {
+  background: #030604;
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 10px;
+  overflow-x: auto;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.message code {
+  background: rgba(184, 255, 41, 0.12);
+  color: var(--accent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.message pre code {
+  background: transparent;
+  padding: 0;
+}
+
 .follow-up-form {
   display: flex;
   gap: 8px;
