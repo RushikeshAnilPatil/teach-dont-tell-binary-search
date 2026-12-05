@@ -116,19 +116,21 @@ function appendMessage(role, text) {
 }
 
 function isLimitReached() {
-  return attemptsUsed >= MAX_ATTEMPTS || hintsGiven >= MAX_HINTS;
+  return attemptsUsed >= MAX_ATTEMPTS;
 }
 
 function setLoading(loading) {
   isLoading = loading;
   const locked = isLimitReached();
+  const hintsExhausted = hintsGiven >= MAX_HINTS;
   getHintBtn.disabled = loading || locked;
   getHintBtn.textContent = loading ? 'PROCESSING...' : locked ? 'LIMIT REACHED' : 'Execute Hint';
   const hasHistory = conversationHistory.length > 0;
   followUpInput.disabled = loading || !hasHistory || locked;
   followUpBtn.disabled = loading || !hasHistory || locked;
   followupChips.forEach((btn) => {
-    btn.disabled = loading || !hasHistory || locked;
+    const isNextHint = btn.dataset.prompt === 'Give me the next hint.';
+    btn.disabled = loading || !hasHistory || locked || (isNextHint && hintsExhausted);
   });
 }
 
@@ -162,14 +164,18 @@ async function requestHint({ text, includeImage }) {
 
     conversationHistory.push({ role: 'user', text: userDisplay });
     conversationHistory.push({ role: 'model', text: data.hint });
-    hintsGiven += 1;
+    if (hintsGiven < MAX_HINTS) {
+      hintsGiven += 1;
+      hintCounterEl.textContent = `HINTS: ${hintsGiven}/${MAX_HINTS}`;
+    }
     lastHintText = data.hint;
-    hintCounterEl.textContent = `HINTS: ${hintsGiven}/${MAX_HINTS}`;
     copyLastHintBtn.disabled = false;
     appendMessage('tutor', data.hint);
 
     if (isLimitReached()) {
-      appendMessage('error', `[SESSION_LIMIT_REACHED] Max ${MAX_HINTS} hints / ${MAX_ATTEMPTS} attempts used. Click "Reset Session" to start a new problem.`);
+      appendMessage('error', `[SESSION_LIMIT_REACHED] All ${MAX_ATTEMPTS} attempts used. Click "Reset Session" to start a new problem.`);
+    } else if (hintsGiven >= MAX_HINTS) {
+      appendMessage('error', `[HINTS_EXHAUSTED] 2/2 hints used. Submit your final answer/trace on your last attempt!`);
     }
   } catch (err) {
     appendMessage('error', 'Network error: could not reach the server.');
