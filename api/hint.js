@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
     contents.push({ role: 'user', parts: currentParts });
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
