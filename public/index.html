@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Hint Tutor — Socratic Problem Solver</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">DSA</span>
+        <div>
+          <h1>DSA Hint Tutor</h1>
+          <p class="subtitle">Any problem. Text or screenshot. Progressive hints — never the spoiler.</p>
+        </div>
+      </div>
+      <button id="newProblemBtn" class="btn btn-secondary" type="button">New Problem</button>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left: Problem Input -->
+      <section class="panel input-panel">
+        <h2>1. Input Any DSA Problem</h2>
+
+        <label class="field-label" for="problemText">Problem Description / Your Attempt</label>
+        <textarea
+          id="problemText"
+          rows="7"
+          placeholder="Paste any LeetCode / Codeforces / textbook DSA problem here, or describe where you're stuck..."
+        ></textarea>
+
+        <label class="field-label">Screenshot / Image (Optional — Drag &amp; Drop, Upload, or Ctrl/Cmd+V)</label>
+        <div id="dropZone" class="drop-zone" tabindex="0">
+          <input id="imageInput" type="file" accept="image/*" hidden />
+          <div id="dropPlaceholder" class="drop-placeholder">
+            <span class="drop-icon">🖼️</span>
+            <p><strong>Click to upload</strong>, drag &amp; drop, or <strong>paste (Ctrl/Cmd+V)</strong> a screenshot</p>
+            <span class="drop-hint">PNG, JPG, WEBP up to 10MB</span>
+          </div>
+          <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+            <img id="imagePreview" alt="Uploaded DSA problem screenshot" />
+            <button id="removeImageBtn" class="btn-remove" type="button" title="Remove image">&times;</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="hint-level-group">
+            <label class="field-label" for="hintLevel">Hint Depth</label>
+            <select id="hintLevel">
+              <option value="1">Level 1 — Gentle Nudge</option>
+              <option value="2">Level 2 — Approach &amp; Data Structure</option>
+              <option value="3">Level 3 — Step-by-Step Outline</option>
+            </select>
+          </div>
+          <button id="getHintBtn" class="btn btn-primary" type="button">Get Hint</button>
+        </div>
+      </section>
+
+      <!-- Right: Hint Conversation -->
+      <section class="panel chat-panel">
+        <h2>2. Socratic Hints</h2>
+        <div id="chatMessages" class="chat-messages">
+          <div class="empty-state">
+            <p>Submit any DSA problem on the left (text, screenshot, or both) to get your first hint.</p>
+            <p class="muted">You'll never get the full code solution — only the right nudge to help you solve it yourself.</p>
+          </div>
+        </div>
+
+        <form id="followUpForm" class="follow-up-form">
+          <input
+            id="followUpInput"
+            type="text"
+            placeholder="Share your idea, ask a follow-up, or type 'another hint'..."
+            disabled
+          />
+          <button id="followUpBtn" class="btn btn-primary" type="submit" disabled>Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "dsa-hint-tutor",
+  "version": "1.0.0",
+  "description": "A Socratic DSA tutor that accepts text or screenshot inputs and gives progressive hints without spoiling the solution.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
