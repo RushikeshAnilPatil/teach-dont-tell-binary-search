@@ -18,10 +18,10 @@
       </div>
       <div class="header-actions">
         <span class="status-pill"><span class="pulse-dot"></span> ONLINE</span>
-        <span id="attemptCounter" class="status-pill">ATTEMPTS: 0/3</span>
+        <span id="attemptCounter" class="status-pill">TURN: 0/3</span>
         <span id="hintCounter" class="status-pill">HINTS: 0/2</span>
-        <button id="historyBtn" class="btn btn-secondary" type="button">History (0)</button>
-        <button id="newProblemBtn" class="btn btn-secondary" type="button">Reset Session</button>
+        <span id="clarifyCounter" class="status-pill">CLARIFY: 0/1</span>
+        <button id="newProblemBtn" class="btn btn-secondary" type="button">Start New Run</button>
       </div>
     </header>
 
@@ -70,15 +70,8 @@
         </div>
 
         <div class="controls-row">
-          <div class="hint-level-group">
-            <label class="field-label" for="hintLevel">&gt; Hint Depth</label>
-            <select id="hintLevel">
-              <option value="1">LVL 1 — Gentle Nudge</option>
-              <option value="2">LVL 2 — Approach &amp; Data Structure</option>
-              <option value="3">LVL 3 — Step-by-Step Outline</option>
-            </select>
-          </div>
-          <button id="getHintBtn" class="btn btn-primary" type="button">Execute Hint</button>
+          <button id="showSolutionBtn" class="btn btn-secondary" type="button">Show Solution</button>
+          <button id="getHintBtn" class="btn btn-primary" type="button">Submit Attempt</button>
         </div>
       </section>
 
@@ -116,6 +109,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
