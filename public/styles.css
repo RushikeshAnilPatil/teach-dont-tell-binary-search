@@ -1,14 +1,16 @@
 :root {
-  --bg: #040805;
-  --panel: #070f09;
-  --panel-border: #14532d;
-  --text: #00ff66;
-  --muted: #3fb96b;
-  --accent: #00ff66;
-  --accent-hover: #00cc52;
-  --danger: #ff3b3b;
-  --user-bubble: #0b1f12;
-  --tutor-bubble: #06130a;
+  --bg: #07070c;
+  --panel: #0f0f18;
+  --panel-border: #2a2a40;
+  --text: #f4f4ff;
+  --muted: #9b9bc0;
+  --accent: #b8ff29;
+  --accent-hover: #a3eb14;
+  --cyber-purple: #a855f7;
+  --cyber-cyan: #22d3ee;
+  --danger: #ff3b6b;
+  --user-bubble: #181828;
+  --tutor-bubble: #10141f;
 }
 
 * {
@@ -66,21 +68,22 @@ body::after {
 }
 
 .brand-badge {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  box-shadow: 0 0 10px rgba(0, 255, 102, 0.25);
-  font-weight: 700;
+  background: var(--cyber-purple);
+  color: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 3px 3px 0px var(--accent);
+  font-weight: 800;
   font-size: 13px;
-  padding: 8px 10px;
-  border-radius: 4px;
+  padding: 8px 12px;
+  border-radius: 999px;
   letter-spacing: 1.5px;
 }
 
 .app-header h1 {
   margin: 0;
   font-size: 20px;
-  text-shadow: 0 0 8px rgba(0, 255, 102, 0.35);
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(184, 255, 41, 0.3);
   letter-spacing: 0.5px;
 }
 
@@ -105,9 +108,9 @@ body::after {
 
 .panel {
   background: var(--panel);
-  border: 1px solid var(--panel-border);
-  box-shadow: 0 0 18px rgba(0, 255, 102, 0.06);
-  border-radius: 6px;
+  border: 2px solid var(--panel-border);
+  box-shadow: 5px 5px 0px var(--accent);
+  border-radius: 12px;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -252,13 +255,14 @@ input[type="text"]:focus {
 
 .btn-primary {
   background: var(--accent);
-  color: #030604;
-  box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
+  color: #07070c;
+  border: 2px solid var(--accent);
+  box-shadow: 3px 3px 0px var(--cyber-purple);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--accent-hover);
-  box-shadow: 0 0 16px rgba(0, 255, 102, 0.45);
+  box-shadow: 4px 4px 0px var(--cyber-cyan);
 }
 
 .btn-secondary {
