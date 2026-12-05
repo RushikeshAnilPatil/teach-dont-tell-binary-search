@@ -12,11 +12,17 @@ const chatMessages = document.getElementById('chatMessages');
 const followUpForm = document.getElementById('followUpForm');
 const followUpInput = document.getElementById('followUpInput');
 const followUpBtn = document.getElementById('followUpBtn');
+const hintCounterEl = document.getElementById('hintCounter');
+const copyLastHintBtn = document.getElementById('copyLastHintBtn');
+const sampleBtns = document.querySelectorAll('.chip-btn[data-sample]');
+const followupChips = document.querySelectorAll('.followup-chip');
 
 let currentImageBase64 = null;
 let currentImageMimeType = null;
 let conversationHistory = [];
 let isLoading = false;
+let hintsGiven = 0;
+let lastHintText = '';
 
 function setImage(file) {
   if (!file || !file.type.startsWith('image/')) return;
@@ -99,9 +105,13 @@ function appendMessage(role, text) {
 function setLoading(loading) {
   isLoading = loading;
   getHintBtn.disabled = loading;
-  getHintBtn.textContent = loading ? 'Thinking...' : 'Get Hint';
-  followUpInput.disabled = loading || conversationHistory.length === 0;
-  followUpBtn.disabled = loading || conversationHistory.length === 0;
+  getHintBtn.textContent = loading ? 'PROCESSING...' : 'Execute Hint';
+  const hasHistory = conversationHistory.length > 0;
+  followUpInput.disabled = loading || !hasHistory;
+  followUpBtn.disabled = loading || !hasHistory;
+  followupChips.forEach((btn) => {
+    btn.disabled = loading || !hasHistory;
+  });
 }
 
 async function requestHint({ text, includeImage }) {
@@ -132,6 +142,10 @@ async function requestHint({ text, includeImage }) {
 
     conversationHistory.push({ role: 'user', text: userDisplay });
     conversationHistory.push({ role: 'model', text: data.hint });
+    hintsGiven += 1;
+    lastHintText = data.hint;
+    hintCounterEl.textContent = `HINTS: ${hintsGiven}`;
+    copyLastHintBtn.disabled = false;
     appendMessage('tutor', data.hint);
   } catch (err) {
     appendMessage('error', 'Network error: could not reach the server.');
@@ -165,8 +179,13 @@ newProblemBtn.addEventListener('click', () => {
   problemTextEl.value = '';
   clearImage();
   conversationHistory = [];
+  hintsGiven = 0;
+  lastHintText = '';
+  hintCounterEl.textContent = 'HINTS: 0';
+  copyLastHintBtn.disabled = true;
   chatMessages.innerHTML = `
     <div class="empty-state">
+      <p class="terminal-prompt">&gt; AWAITING_INPUT...</p>
       <p>Submit any DSA problem on the left (text, screenshot, or both) to get your first hint.</p>
       <p class="muted">You'll never get the full code solution — only the right nudge to help you solve it yourself.</p>
     </div>
@@ -174,4 +193,34 @@ newProblemBtn.addEventListener('click', () => {
   followUpInput.value = '';
   followUpInput.disabled = true;
   followUpBtn.disabled = true;
+  followupChips.forEach((btn) => {
+    btn.disabled = true;
+  });
+});
+
+sampleBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    problemTextEl.value = btn.dataset.sample || '';
+    problemTextEl.focus();
+  });
+});
+
+followupChips.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const prompt = btn.dataset.prompt;
+    if (prompt) requestHint({ text: prompt, includeImage: false });
+  });
+});
+
+copyLastHintBtn.addEventListener('click', async () => {
+  if (!lastHintText) return;
+  try {
+    await navigator.clipboard.writeText(lastHintText);
+    copyLastHintBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyLastHintBtn.textContent = 'Copy Last Hint';
+    }, 1500);
+  } catch {
+    // Ignore clipboard errors
+  }
 });

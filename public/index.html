@@ -3,39 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DSA Hint Tutor — Socratic Problem Solver</title>
+  <title>DSA Hint Tutor — Socratic Terminal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="app-header">
       <div class="brand">
-        <span class="brand-badge">DSA</span>
+        <span class="brand-badge">[DSA_TUTOR]</span>
         <div>
-          <h1>DSA Hint Tutor</h1>
+          <h1>DSA Hint Tutor // Socratic Mode</h1>
           <p class="subtitle">Any problem. Text or screenshot. Progressive hints — never the spoiler.</p>
         </div>
       </div>
-      <button id="newProblemBtn" class="btn btn-secondary" type="button">New Problem</button>
+      <div class="header-actions">
+        <span class="status-pill"><span class="pulse-dot"></span> ONLINE</span>
+        <span id="hintCounter" class="status-pill">HINTS: 0</span>
+        <button id="newProblemBtn" class="btn btn-secondary" type="button">Reset Session</button>
+      </div>
     </header>
 
     <main class="main-grid">
       <!-- Left: Problem Input -->
       <section class="panel input-panel">
-        <h2>1. Input Any DSA Problem</h2>
+        <div class="panel-header">
+          <h2>01 // Problem Input</h2>
+          <span class="panel-tag">TEXT + VISION</span>
+        </div>
 
-        <label class="field-label" for="problemText">Problem Description / Your Attempt</label>
+        <div class="quick-samples">
+          <span class="field-label">Load Sample:</span>
+          <button class="chip-btn" type="button" data-sample="Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.">Two Sum</button>
+          <button class="chip-btn" type="button" data-sample="Given a string s, find the length of the longest substring without repeating characters.">Longest Substring</button>
+          <button class="chip-btn" type="button" data-sample="Given the root of a binary tree, return the level order traversal of its nodes' values (i.e., from left to right, level by level).">Tree BFS</button>
+          <button class="chip-btn" type="button" data-sample="You are given an integer array coins representing coins of different denominations and an integer amount. Return the fewest number of coins that you need to make up that amount.">Coin Change</button>
+        </div>
+
+        <label class="field-label" for="problemText">&gt; Problem Description / Your Attempt</label>
         <textarea
           id="problemText"
-          rows="7"
+          rows="6"
           placeholder="Paste any LeetCode / Codeforces / textbook DSA problem here, or describe where you're stuck..."
         ></textarea>
 
-        <label class="field-label">Screenshot / Image (Optional — Drag &amp; Drop, Upload, or Ctrl/Cmd+V)</label>
+        <label class="field-label">&gt; Screenshot / Image (Drag &amp; Drop, Upload, or Ctrl/Cmd+V)</label>
         <div id="dropZone" class="drop-zone" tabindex="0">
           <input id="imageInput" type="file" accept="image/*" hidden />
           <div id="dropPlaceholder" class="drop-placeholder">
-            <span class="drop-icon">🖼️</span>
+            <span class="drop-icon">[IMG]</span>
             <p><strong>Click to upload</strong>, drag &amp; drop, or <strong>paste (Ctrl/Cmd+V)</strong> a screenshot</p>
             <span class="drop-hint">PNG, JPG, WEBP up to 10MB</span>
           </div>
@@ -47,25 +62,36 @@
 
         <div class="controls-row">
           <div class="hint-level-group">
-            <label class="field-label" for="hintLevel">Hint Depth</label>
+            <label class="field-label" for="hintLevel">&gt; Hint Depth</label>
             <select id="hintLevel">
-              <option value="1">Level 1 — Gentle Nudge</option>
-              <option value="2">Level 2 — Approach &amp; Data Structure</option>
-              <option value="3">Level 3 — Step-by-Step Outline</option>
+              <option value="1">LVL 1 — Gentle Nudge</option>
+              <option value="2">LVL 2 — Approach &amp; Data Structure</option>
+              <option value="3">LVL 3 — Step-by-Step Outline</option>
             </select>
           </div>
-          <button id="getHintBtn" class="btn btn-primary" type="button">Get Hint</button>
+          <button id="getHintBtn" class="btn btn-primary" type="button">Execute Hint</button>
         </div>
       </section>
 
       <!-- Right: Hint Conversation -->
       <section class="panel chat-panel">
-        <h2>2. Socratic Hints</h2>
+        <div class="panel-header">
+          <h2>02 // Socratic Output</h2>
+          <button id="copyLastHintBtn" class="chip-btn" type="button" disabled>Copy Last Hint</button>
+        </div>
+
         <div id="chatMessages" class="chat-messages">
           <div class="empty-state">
+            <p class="terminal-prompt">&gt; AWAITING_INPUT...</p>
             <p>Submit any DSA problem on the left (text, screenshot, or both) to get your first hint.</p>
             <p class="muted">You'll never get the full code solution — only the right nudge to help you solve it yourself.</p>
           </div>
+        </div>
+
+        <div class="quick-followups">
+          <button class="chip-btn followup-chip" type="button" data-prompt="Give me the next hint." disabled>&gt; Next Hint</button>
+          <button class="chip-btn followup-chip" type="button" data-prompt="What edge cases should I watch out for?" disabled>&gt; Edge Cases</button>
+          <button class="chip-btn followup-chip" type="button" data-prompt="What time and space complexity should I aim for?" disabled>&gt; Complexity Target</button>
         </div>
 
         <form id="followUpForm" class="follow-up-form">
