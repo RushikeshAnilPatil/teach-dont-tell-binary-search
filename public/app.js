@@ -317,8 +317,6 @@ function saveToHistory(problem, hint) {
   });
   localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 20)));
   updateHistoryBadge();
-
-copyLastHintBtn.addEventListener('click', async () => {
 }
 
 historyBtn.addEventListener('click', () => {
