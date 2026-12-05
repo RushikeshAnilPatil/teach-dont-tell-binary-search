@@ -215,36 +215,12 @@ async function requestHint({ text, includeImage }) {
   }
 }
 
-function switchMode(mode) {
-  activeMode = mode;
-  const isPinned = mode === 'pinned';
-  tabPinned.classList.toggle('active', isPinned);
-  tabCustom.classList.toggle('active', !isPinned);
-  tabPinned.setAttribute('aria-selected', String(isPinned));
-  tabCustom.setAttribute('aria-selected', String(!isPinned));
-  pinnedSection.classList.toggle('hidden', !isPinned);
-  customSection.classList.toggle('hidden', isPinned);
-}
-
-tabCustom.addEventListener('click', () => switchMode('custom'));
-tabPinned.addEventListener('click', () => switchMode('pinned'));
-
 getHintBtn.addEventListener('click', () => {
-  if (activeMode === 'pinned') {
-    const attempt = pinnedAttemptEl.value.trim();
-    const combined = attempt
-      ? `${PINNED_PROBLEM_TEXT}\n\nLearner's attempt/question: ${attempt}`
-      : PINNED_PROBLEM_TEXT;
-    requestHint({ text: combined, includeImage: false });
-    return;
-  }
-
-  const text = problemTextEl.value.trim();
-  if (!text && !currentImageBase64) {
-    appendMessage('error', 'Please enter a DSA problem or upload/paste a screenshot first.');
-    return;
-  }
-  requestHint({ text, includeImage: Boolean(currentImageBase64) });
+  const attempt = pinnedAttemptEl.value.trim();
+  const combined = attempt
+    ? `${PINNED_PROBLEM_TEXT}\n\nLearner's attempt/question: ${attempt}`
+    : PINNED_PROBLEM_TEXT;
+  requestHint({ text: combined, includeImage: false });
 });
 
 followUpForm.addEventListener('submit', (e) => {
@@ -355,7 +331,6 @@ if (sharedProblem) {
   pinnedDefaultBodyEl.classList.add('hidden');
   pinnedCustomBodyEl.textContent = sharedProblem;
   pinnedCustomBodyEl.classList.remove('hidden');
-  switchMode('pinned');
 }
 
 updateHistoryBadge();
