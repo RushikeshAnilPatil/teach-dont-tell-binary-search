@@ -16,6 +16,15 @@ const hintCounterEl = document.getElementById('hintCounter');
 const copyLastHintBtn = document.getElementById('copyLastHintBtn');
 const sampleBtns = document.querySelectorAll('.chip-btn[data-sample]');
 const followupChips = document.querySelectorAll('.followup-chip');
+const tabCustom = document.getElementById('tabCustom');
+const tabPinned = document.getElementById('tabPinned');
+const customSection = document.getElementById('customSection');
+const pinnedSection = document.getElementById('pinnedSection');
+const pinnedAttemptEl = document.getElementById('pinnedAttempt');
+
+let activeMode = 'custom';
+const PINNED_PROBLEM_TEXT =
+  'Pinned Problem: Trace Binary Search on sorted 0-indexed array [3, 8, 12, 17, 23, 31, 38, 42, 56] to find target 31.';
 
 let currentImageBase64 = null;
 let currentImageMimeType = null;
@@ -158,7 +167,30 @@ async function requestHint({ text, includeImage }) {
   }
 }
 
+function switchMode(mode) {
+  activeMode = mode;
+  const isPinned = mode === 'pinned';
+  tabPinned.classList.toggle('active', isPinned);
+  tabCustom.classList.toggle('active', !isPinned);
+  tabPinned.setAttribute('aria-selected', String(isPinned));
+  tabCustom.setAttribute('aria-selected', String(!isPinned));
+  pinnedSection.classList.toggle('hidden', !isPinned);
+  customSection.classList.toggle('hidden', isPinned);
+}
+
+tabCustom.addEventListener('click', () => switchMode('custom'));
+tabPinned.addEventListener('click', () => switchMode('pinned'));
+
 getHintBtn.addEventListener('click', () => {
+  if (activeMode === 'pinned') {
+    const attempt = pinnedAttemptEl.value.trim();
+    const combined = attempt
+      ? `${PINNED_PROBLEM_TEXT}\n\nLearner's attempt/question: ${attempt}`
+      : PINNED_PROBLEM_TEXT;
+    requestHint({ text: combined, includeImage: false });
+    return;
+  }
+
   const text = problemTextEl.value.trim();
   if (!text && !currentImageBase64) {
     appendMessage('error', 'Please enter a DSA problem or upload/paste a screenshot first.');

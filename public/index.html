@@ -28,35 +28,71 @@
       <section class="panel input-panel">
         <div class="panel-header">
           <h2>01 // Problem Input</h2>
-          <span class="panel-tag">TEXT + VISION</span>
-        </div>
-
-        <div class="quick-samples">
-          <span class="field-label">Load Sample:</span>
-          <button class="chip-btn" type="button" data-sample="Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.">Two Sum</button>
-          <button class="chip-btn" type="button" data-sample="Given a string s, find the length of the longest substring without repeating characters.">Longest Substring</button>
-          <button class="chip-btn" type="button" data-sample="Given the root of a binary tree, return the level order traversal of its nodes' values (i.e., from left to right, level by level).">Tree BFS</button>
-          <button class="chip-btn" type="button" data-sample="You are given an integer array coins representing coins of different denominations and an integer amount. Return the fewest number of coins that you need to make up that amount.">Coin Change</button>
-        </div>
-
-        <label class="field-label" for="problemText">&gt; Problem Description / Your Attempt</label>
-        <textarea
-          id="problemText"
-          rows="6"
-          placeholder="Paste any LeetCode / Codeforces / textbook DSA problem here, or describe where you're stuck..."
-        ></textarea>
-
-        <label class="field-label">&gt; Screenshot / Image (Drag &amp; Drop, Upload, or Ctrl/Cmd+V)</label>
-        <div id="dropZone" class="drop-zone" tabindex="0">
-          <input id="imageInput" type="file" accept="image/*" hidden />
-          <div id="dropPlaceholder" class="drop-placeholder">
-            <span class="drop-icon">[IMG]</span>
-            <p><strong>Click to upload</strong>, drag &amp; drop, or <strong>paste (Ctrl/Cmd+V)</strong> a screenshot</p>
-            <span class="drop-hint">PNG, JPG, WEBP up to 10MB</span>
+          <div class="mode-tabs" role="tablist">
+            <button id="tabCustom" class="tab-btn active" type="button" role="tab" aria-selected="true">Custom Problem</button>
+            <button id="tabPinned" class="tab-btn" type="button" role="tab" aria-selected="false">Pinned Problem</button>
           </div>
-          <div id="imagePreviewWrap" class="image-preview-wrap hidden">
-            <img id="imagePreview" alt="Uploaded DSA problem screenshot" />
-            <button id="removeImageBtn" class="btn-remove" type="button" title="Remove image">&times;</button>
+        </div>
+
+        <!-- Pinned Problem Section -->
+        <div id="pinnedSection" class="mode-section hidden">
+          <div class="pinned-card">
+            <div class="pinned-meta">
+              <span class="panel-tag">PINNED_QUEST</span>
+              <span class="panel-tag">TARGET: 31</span>
+            </div>
+            <h3>Trace Binary Search</h3>
+            <p class="muted">Sorted 0-indexed array (n = 9):</p>
+            <div class="array-row">
+              <div class="array-cell"><span>3</span><small>0</small></div>
+              <div class="array-cell"><span>8</span><small>1</small></div>
+              <div class="array-cell"><span>12</span><small>2</small></div>
+              <div class="array-cell"><span>17</span><small>3</small></div>
+              <div class="array-cell"><span>23</span><small>4</small></div>
+              <div class="array-cell"><span>31</span><small>5</small></div>
+              <div class="array-cell"><span>38</span><small>6</small></div>
+              <div class="array-cell"><span>42</span><small>7</small></div>
+              <div class="array-cell"><span>56</span><small>8</small></div>
+            </div>
+            <p class="muted">Trace <code>low</code>, <code>high</code>, <code>mid</code>, and each comparison to find <code>31</code>.</p>
+          </div>
+          <label class="field-label" for="pinnedAttempt">&gt; Your Trace / Attempt (Optional)</label>
+          <textarea
+            id="pinnedAttempt"
+            rows="4"
+            placeholder="Write your binary search trace or ask for a hint on this pinned problem..."
+          ></textarea>
+        </div>
+
+        <!-- Custom Problem Section -->
+        <div id="customSection" class="mode-section">
+          <div class="quick-samples">
+            <span class="field-label">Load Sample:</span>
+            <button class="chip-btn" type="button" data-sample="Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.">Two Sum</button>
+            <button class="chip-btn" type="button" data-sample="Given a string s, find the length of the longest substring without repeating characters.">Longest Substring</button>
+            <button class="chip-btn" type="button" data-sample="Given the root of a binary tree, return the level order traversal of its nodes' values (i.e., from left to right, level by level).">Tree BFS</button>
+            <button class="chip-btn" type="button" data-sample="You are given an integer array coins representing coins of different denominations and an integer amount. Return the fewest number of coins that you need to make up that amount.">Coin Change</button>
+          </div>
+
+          <label class="field-label" for="problemText">&gt; Problem Description / Your Attempt</label>
+          <textarea
+            id="problemText"
+            rows="6"
+            placeholder="Paste any LeetCode / Codeforces / textbook DSA problem here, or describe where you're stuck..."
+          ></textarea>
+
+          <label class="field-label">&gt; Screenshot / Image (Drag &amp; Drop, Upload, or Ctrl/Cmd+V)</label>
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <input id="imageInput" type="file" accept="image/*" hidden />
+            <div id="dropPlaceholder" class="drop-placeholder">
+              <span class="drop-icon">[IMG]</span>
+              <p><strong>Click to upload</strong>, drag &amp; drop, or <strong>paste (Ctrl/Cmd+V)</strong> a screenshot</p>
+              <span class="drop-hint">PNG, JPG, WEBP up to 10MB</span>
+            </div>
+            <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+              <img id="imagePreview" alt="Uploaded DSA problem screenshot" />
+              <button id="removeImageBtn" class="btn-remove" type="button" title="Remove image">&times;</button>
+            </div>
           </div>
         </div>
 

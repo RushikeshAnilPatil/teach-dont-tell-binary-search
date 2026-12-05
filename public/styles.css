@@ -408,6 +408,90 @@ input[type="text"]:focus {
   letter-spacing: 1px;
 }
 
+.mode-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab-btn {
+  background: #030604;
+  color: var(--muted);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #030604;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.mode-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pinned-card {
+  background: #030604;
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pinned-card h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.pinned-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.array-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.array-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.array-cell span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #07140b;
+}
+
+.array-cell small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
 .follow-up-form {
   display: flex;
   gap: 8px;
